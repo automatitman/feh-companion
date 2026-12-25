@@ -19,6 +19,10 @@ public final class HudPrefs {
     public static final String GEN_1 = "gen1"; // 2005-2008 Escape Hybrid (2.3L Atkinson, BECM 745)
     public static final String GEN_2 = "gen2"; // 2009-2012 Escape Hybrid (2.5L Atkinson, BECM 7E4/745)
 
+    public static final String FUEL_E0 = "e0";   // Pure gasoline (14.70:1)
+    public static final String FUEL_E10 = "e10"; // Standard US 10% ethanol (14.08:1)
+    public static final String FUEL_E15 = "e15"; // Unleaded 88 / 15% ethanol (13.80:1)
+
     public static final String THEME_SAN_JUNIPERO = "sanjunipero";
     public static final String THEME_OEM_HYBRID = "oem";
     public static final String THEME_CARBON = "carbon";
@@ -163,6 +167,21 @@ public final class HudPrefs {
 
     public String getDrivetrain() { return sp.getString("drivetrain", "AWD"); }
     public void setDrivetrain(String s) { sp.edit().putString("drivetrain", s == null ? "AWD" : s).apply(); }
+
+    public String getFuelBlend() { return sp.getString("fuel_blend", FUEL_E10); }
+    public void setFuelBlend(String f) {
+        if (FUEL_E0.equalsIgnoreCase(f)) sp.edit().putString("fuel_blend", FUEL_E0).apply();
+        else if (FUEL_E15.equalsIgnoreCase(f)) sp.edit().putString("fuel_blend", FUEL_E15).apply();
+        else sp.edit().putString("fuel_blend", FUEL_E10).apply();
+    }
+
+    /** Stoichiometric grams of air per US gallon for MAF-based MPG accuracy. */
+    public double getAirGramsPerGallon() {
+        String f = getFuelBlend();
+        if (FUEL_E0.equals(f)) return 40498.5;  // 14.70:1 E0
+        if (FUEL_E15.equals(f)) return 37750.0; // 13.80:1 E15 / Unleaded 88
+        return 38500.0;                         // 14.08:1 E10 (default)
+    }
 
     public String getVin() { return sp.getString("vin", ""); }
     public void setVin(String v) { sp.edit().putString("vin", v == null ? "" : v.trim().toUpperCase()).apply(); }

@@ -884,7 +884,7 @@ public final class ObdEngine implements Runnable {
     private void integrateSample(long nowMs, double dtSec, TelemetryState st) {
         double dMiles = (Math.max(0.0, st.speedMph) * dtSec) / 3600.0;
         double dGal = (st.engineRpm > 150.0f && st.mafGs > 0.01f)
-                ? (st.mafGs * dtSec) / AIR_GRAMS_PER_GALLON
+                ? (st.mafGs * dtSec) / prefs.getAirGramsPerGallon()
                 : 0.0;
 
         if (st.speedMph < 1.0f) st.instMpg = Float.NaN;

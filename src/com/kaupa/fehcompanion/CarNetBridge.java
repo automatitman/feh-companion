@@ -446,6 +446,7 @@ public final class CarNetBridge {
         sb.append(",\"auto_match_vin\":").append(prefs.isAutoMatchVin());
         sb.append(",\"plate\":\"").append(esc(prefs.getPlate())).append("\"");
         sb.append(",\"drivetrain\":\"").append(esc(prefs.getDrivetrain())).append("\"");
+        sb.append(",\"fuel_blend\":\"").append(esc(prefs.getFuelBlend())).append("\"");
         sb.append(",\"conn_mode\":\"").append(esc(prefs.getMode())).append("\"");
         sb.append(",\"bt_name\":\"").append(esc(prefs.getBtName())).append("\"");
         sb.append(",\"tcp_host\":\"").append(esc(prefs.getTcpHost())).append("\"");
@@ -576,6 +577,8 @@ public final class CarNetBridge {
         if (plate != null) prefs.setPlate(plate);
         String dt = jsonStr(json, "drivetrain");
         if (dt != null) prefs.setDrivetrain(dt);
+        String fblend = jsonStr(json, "fuel_blend");
+        if (fblend != null) prefs.setFuelBlend(fblend);
 
         Boolean autoVin = jsonBool(json, "auto_match_vin");
         if (autoVin != null) prefs.setAutoMatchVin(autoVin);

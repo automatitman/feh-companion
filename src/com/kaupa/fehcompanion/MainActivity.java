@@ -572,6 +572,21 @@ public final class MainActivity extends Activity implements CarHubService.UiList
         dtRow.addView(makeChoiceBtn("FWD", !isAwd, () -> { prefs.setDrivetrain("FWD"); renderPage(PAGE_VEHICLE); }));
         formCard.addView(dtRow);
 
+        formCard.addView(makeSectionLabel("FUEL BLEND (MAF MPG ACCURACY)"));
+        LinearLayout fbRow = new LinearLayout(this);
+        fbRow.setOrientation(LinearLayout.HORIZONTAL);
+        String fb = prefs.getFuelBlend();
+        fbRow.addView(makeChoiceBtn("E0 (Pure)", HudPrefs.FUEL_E0.equals(fb), () -> {
+            prefs.setFuelBlend(HudPrefs.FUEL_E0); CarHubService.notifyConfigChanged(); renderPage(PAGE_VEHICLE);
+        }));
+        fbRow.addView(makeChoiceBtn("E10 (87 Reg)", HudPrefs.FUEL_E10.equals(fb), () -> {
+            prefs.setFuelBlend(HudPrefs.FUEL_E10); CarHubService.notifyConfigChanged(); renderPage(PAGE_VEHICLE);
+        }));
+        fbRow.addView(makeChoiceBtn("E15 (88)", HudPrefs.FUEL_E15.equals(fb), () -> {
+            prefs.setFuelBlend(HudPrefs.FUEL_E15); CarHubService.notifyConfigChanged(); renderPage(PAGE_VEHICLE);
+        }));
+        formCard.addView(fbRow);
+
         formCard.addView(makeActionBtn("Save Vehicle Settings", true, () -> {
             String nm = etName.getText().toString().trim();
             if (!nm.isEmpty()) prefs.setVehicleName(nm);

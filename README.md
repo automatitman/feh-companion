@@ -50,9 +50,9 @@ Works with standard **Bluetooth** (`ELM327`, `vLinker`, `OBDLink`) and **Wi-Fi T
    * **Bluetooth OBD2:** Pair your ELM327 / vLinker / OBDLink adapter in Android Bluetooth settings, then select it under **My Vehicle → Bluetooth**.
    * **Wi-Fi OBD2:** Connect to your adapter's Wi-Fi and enter its IP/Port under **My Vehicle → Wi-Fi TCP**.
 
-### Latest Release Checksum (`v2.4.2`)
+### Latest Release Checksum (`v2.4.3`)
 ```text
-SHA-256: 1613d985eef534e8f347532ce43a00a7b4f42a45d7e4fa3c8feae73e4d4384f6  FEH-Companion.apk
+SHA-256: 562201ea702efad9e34cd771e2b2928e7b4c78178c1b730f07bb3d1b0fb9f704  FEH-Companion.apk
 ```
 
 ---

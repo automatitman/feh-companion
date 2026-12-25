@@ -397,6 +397,14 @@
         <label>Drivetrain</label>
         <select id="fDrive"><option value="AWD">AWD</option><option value="FWD">FWD</option></select>
       </div>
+      <div>
+        <label>Fuel Blend (MPG Math)</label>
+        <select id="fFuelBlend">
+          <option value="e10">E10 — Regular 87 (Default)</option>
+          <option value="e0">E0 — Pure / Non-Oxy Gas</option>
+          <option value="e15">E15 — Unleaded 88</option>
+        </select>
+      </div>
       <div><label>Current Odometer (mi)</label><input id="fOdo" type="number" step="0.1"></div>
       <div><label>Last Oil Change (mi)</label><input id="fLastOilMi" type="number" step="0.1"></div>
       <div><label>Last Oil Change Date</label><input id="fLastOilDate" type="text" placeholder="YYYY-MM-DD"></div>
@@ -844,6 +852,7 @@ async function saveSettings() {
   const b = {
     conn_mode: document.getElementById('fConnMode').value,
     drivetrain: document.getElementById('fDrive').value,
+    fuel_blend: document.getElementById('fFuelBlend').value,
   };
   const v = id => document.getElementById(id).value.trim();
   if (v('fTcpHost')) b.tcp_host = v('fTcpHost');
@@ -1024,6 +1033,7 @@ function render(d) {
     document.getElementById('fVname').value = c.vehicle_name || 'Ford Escape Hybrid';
     document.getElementById('fPlate').value = c.plate || '';
     document.getElementById('fDrive').value = c.drivetrain || 'AWD';
+    document.getElementById('fFuelBlend').value = c.fuel_blend || 'e10';
     document.getElementById('fOdo').value = s.odometer ?? '';
     document.getElementById('fLastOilMi').value = c.last_oil_miles ?? '';
     document.getElementById('fLastOilDate').value = c.last_oil_date ?? '';
