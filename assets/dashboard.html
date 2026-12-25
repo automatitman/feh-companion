@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FEH Companion — 1st &amp; 2nd Gen Escape Hybrid</title>
+<style>
+  :root, body[data-theme="sanjunipero"] {
+    --bg-css: radial-gradient(ellipse 80% 50% at 15% 0%, rgba(145,36,255,0.24) 0%, transparent 62%),
+              radial-gradient(ellipse 70% 45% at 88% 4%, rgba(255,46,196,0.18) 0%, transparent 58%),
+              linear-gradient(180deg, #0b0419 0%, #070210 100%);
+    --stage-bg: radial-gradient(ellipse 68% 48% at 50% 45%, rgba(168,44,255,0.22) 0%, rgba(28,10,52,0.5) 55%, #070210 100%);
+    --card: rgba(20, 9, 39, 0.86);
+    --card2: rgba(34, 15, 64, 0.90);
+    --border: rgba(185, 103, 255, 0.30);
+    --text: #f5ecff;
+    --muted: #a68ec9;
+    --accent: #ff2ec4;
+    --accent2: #b967ff;
+    --cyan: #05f2ff;
+    --green: #2ef9b8;
+    --amber: #ff9e64;
+    --red: #ff3b6b;
+  }
+  body[data-theme="oem"] {
+    --bg-css: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(16,84,120,0.24) 0%, transparent 60%),
+              linear-gradient(180deg, #070c14 0%, #05080f 100%);
+    --stage-bg: radial-gradient(ellipse 68% 48% at 50% 48%, rgba(22,64,96,0.34) 0%, #070b12 72%);
+    --card: #101826;
+    --card2: #162235;
+    --border: #22354f;
+    --text: #e8f1fc;
+    --muted: #849ebb;
+    --accent: #34ff76;
+    --accent2: #00e5ff;
+    --cyan: #00e5ff;
+    --green: #34ff76;
+    --amber: #ffb829;
+    --red: #ff5252;
+  }
+  body[data-theme="carbon"] {
+    --bg-css: repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 6px),
+              linear-gradient(180deg, #0b0d11 0%, #07080a 100%);
+    --stage-bg: radial-gradient(ellipse 68% 48% at 50% 48%, rgba(56,120,255,0.16) 0%, #0a0c10 72%);
+    --card: #13161d;
+    --card2: #1b202a;
+    --border: #2a3140;
+    --text: #f0f4fa;
+    --muted: #8e99ad;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  body[data-theme="amber"] {
+    --bg-css: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255,140,20,0.14) 0%, transparent 62%),
+              linear-gradient(180deg, #0d0804 0%, #070402 100%);
+    --stage-bg: radial-gradient(ellipse 68% 48% at 50% 48%, rgba(255,146,32,0.15) 0%, #0b0703 72%);
+    --card: #16100a;
+    --card2: #22170e;
+    --border: #3d2a18;
+    --text: #fff2e0;
+    --muted: #b89878;
+    --accent: #ff9f1c;
+    --accent2: #ffc266;
+    --cyan: #ffd166;
+    --green: #7ae582;
+    --amber: #ff9f1c;
+    --red: #ff4d4d;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; color: var(--text); min-height: 100vh;
+    background: var(--bg-css); background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  .header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .title-block h1 {
+    margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 0.4px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .title-block .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+    border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.7px;
+    border: 1px solid var(--border); background: var(--card2); color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .pill.live { border-color: var(--green); color: var(--green); }
+  .pill.live .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .pill.demo { border-color: var(--accent); color: var(--accent); }
+  .pill.demo .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  button {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: opacity 0.14s, border-color 0.14s, box-shadow 0.14s, background 0.14s;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active {
+    background: color-mix(in srgb, var(--accent) 22%, var(--card2));
+    border-color: var(--accent); color: #fff;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  button.primary {
+    background: var(--accent); color: #09060f; border-color: var(--accent);
+  }
+  button.danger {
+    background: rgba(255, 59, 107, 0.18); border-color: var(--red); color: #ff8aa4;
+  }
+
+  /* Transparent Mildly-Cartoonized Escape Showroom (zero background box!) */
+  .stage-card {
+    position: relative; overflow: hidden; margin-bottom: 16px;
+    background: var(--stage-bg); border: 1px solid var(--border); border-radius: 15px;
+    aspect-ratio: 16 / 7.4; min-height: 280px; max-height: 460px; width: 100%;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.48);
+  }
+  #carCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; pointer-events: none; z-index: 2;
+  }
+  #customPhotoImg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 52%; pointer-events: none;
+    z-index: 2; display: none;
+  }
+  .stage-vignette {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6,6,14,0.36) 0%, transparent 22%, transparent 72%, rgba(6,6,14,0.52) 100%);
+  }
+  .stage-top {
+    position: absolute; top: 12px; left: 14px; right: 14px; z-index: 4;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .stage-tag {
+    background: rgba(8,8,16,0.78); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
+  }
+  .seg {
+    display: inline-flex; gap: 3px; padding: 3px;
+    background: rgba(8,8,16,0.82); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .seg button { border: none; background: transparent; padding: 5px 10px; font-size: 11px; border-radius: 7px; color: var(--muted); }
+  .seg button.on { background: var(--accent); color: #08060e; }
+
+  .stage-bot {
+    position: absolute; bottom: 12px; left: 14px; right: 14px; z-index: 4;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    background: rgba(8,8,16,0.82); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 10px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .chip span { color: var(--muted); font-weight: 600; margin-right: 5px; font-size: 10px; }
+
+  .swatch-bar {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
+    background: rgba(8,8,16,0.84); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 999px;
+  }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 50%; padding: 0;
+    border: 2px solid rgba(255,255,255,0.28); cursor: pointer;
+  }
+  .swatch.on { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 8px #fff; }
+  .color-input {
+    width: 22px; height: 22px; padding: 0; border: none; background: transparent; cursor: pointer;
+  }
+
+  .live-banner {
+    display: none; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px;
+    background: var(--card); border: 1px solid var(--accent); border-radius: 12px;
+    padding: 13px 16px; margin-bottom: 16px;
+  }
+  .live-banner.show { display: grid; }
+  .live-k { font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.6px; }
+  .live-v { font-size: 19px; font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+  .drawer {
+    display: none; margin-bottom: 16px; background: var(--card);
+    border: 1px solid var(--accent); border-radius: 13px; padding: 16px;
+  }
+  .drawer.open { display: block; }
+  .drawer h3 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .sec-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .sec-row:last-child { border-bottom: none; }
+  .sec-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); min-width: 130px; font-weight: 700; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], input[type="number"], select {
+    width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--border);
+    background: rgba(0,0,0,0.35); color: var(--text); font-size: 13px;
+  }
+
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
+  }
+  .k-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; }
+  .k-val { font-size: 26px; font-weight: 900; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .k-sub { font-size: 12px; color: var(--muted); }
+  .c-green { color: var(--green); }
+  .c-cyan { color: var(--cyan); }
+  .c-amber { color: var(--amber); }
+  .c-red { color: var(--red); }
+
+  .bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+
+  /* Diagnostics & DTC Panel */
+  .dtc-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px;
+  }
+  .dtc-mod {
+    background: rgba(0,0,0,0.24); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .dtc-mod-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .dtc-code-item { font-size: 12px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; }
+  .b-ok { background: rgba(46,249,184,0.16); color: var(--green); }
+  .b-warn { background: rgba(255,158,100,0.18); color: var(--amber); }
+  .b-bad { background: rgba(255,59,107,0.20); color: var(--red); }
+  .b-dim { background: rgba(255,255,255,0.08); color: var(--muted); }
+
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .chart-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .chart-title h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .chart-title span { font-size: 11px; color: var(--muted); }
+  .chart-canvas { width: 100%; height: 190px; display: block; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); font-variant-numeric: tabular-nums; }
+  a.csv-link { color: var(--cyan); text-decoration: none; font-weight: 700; font-size: 12px; }
+  a.csv-link:hover { text-decoration: underline; }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body data-theme="sanjunipero">
+<div class="wrap">
+  <div class="header">
+    <div class="title-block">
+      <h1><span id="hdrName">Ford Escape Hybrid</span> <span id="connPill" class="pill"><span class="dot"></span><span id="connText">STANDBY</span></span></h1>
+      <div class="sub" id="subLine">1st &amp; 2nd Gen Companion &bull; Self-Hosted On-Device (:8088)</div>
+    </div>
+    <div class="actions">
+      <button id="d7" class="active" onclick="setDays(7)">7D</button>
+      <button id="d30" onclick="setDays(30)">30D</button>
+      <button id="d365" onclick="setDays(365)">ALL</button>
+      <button onclick="togglePanel('customDrawer')">Customize Look &amp; HUD</button>
+      <button onclick="togglePanel('dtcPanel')">Diagnostics &amp; DTCs</button>
+      <button onclick="togglePanel('settingsDrawer')">OBD2 &amp; Maintenance</button>
+      <button class="primary" onclick="oilToday()">Log Oil Change</button>
+    </div>
+  </div>
+
+  <!-- Transparent Mildly-Cartoonized Escape Showroom (or Attached User Photo) -->
+  <div class="stage-card">
+    <canvas id="carCanvas" width="1120" height="630"></canvas>
+    <img id="customPhotoImg" alt="My Escape Hybrid">
+    <div class="stage-vignette"></div>
+    <div class="stage-top">
+      <div class="stage-tag" id="stageTag">GEN 1 (2005–2007) &bull; 2.3L ATKINSON HYBRID</div>
+      <div class="seg">
+        <button id="btnGen1" class="on" onclick="setGen('gen1')">Gen 1 (05–07)</button>
+        <button id="btnGen2" onclick="setGen('gen2')">Gen 2 (08–12)</button>
+      </div>
+    </div>
+    <div class="stage-bot">
+      <div class="chips">
+        <div class="chip"><span>MODE</span><b id="chipMode" class="c-green">HYBRID READY</b></div>
+        <div class="chip"><span>HV PACK</span><b id="chipHv" class="c-cyan">STANDBY</b></div>
+        <div class="chip"><span>HOST</span><b id="chipHost">LOCALHOST :8088</b></div>
+      </div>
+      <div class="swatch-bar" id="paintSwatches" title="Pick your Escape paint color"></div>
+    </div>
+  </div>
+
+  <!-- Live Telemetry Strip -->
+  <div id="liveBanner" class="live-banner">
+    <div><div class="live-k">Speed</div><div class="live-v" id="lvSpd">0 mph</div></div>
+    <div><div class="live-k">Usable EV</div><div class="live-v c-green" id="lvSoc">--%</div></div>
+    <div><div class="live-k">HV Power</div><div class="live-v" id="lvKw">-- kW</div></div>
+    <div><div class="live-k">Pack Temp</div><div class="live-v" id="lvTemp">-- °F</div></div>
+    <div><div class="live-k">Live ΔV</div><div class="live-v" id="lvDv">-- V</div></div>
+    <div><div class="live-k">5m Rolling MPG</div><div class="live-v c-green" id="lvMpg">--</div></div>
+    <div><div class="live-k">Coolant / 12V</div><div class="live-v" id="lvEct">--</div></div>
+  </div>
+
+  <!-- Customize Look, Wheels, Photo, Theme & HUD Color Drawer -->
+  <div id="customDrawer" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Customize Escape Model, VIN Match, Wheels, Photo, Theme &amp; HUD</h3>
+      <button onclick="togglePanel('customDrawer')">Close</button>
+    </div>
+    <div class="sec-row" style="align-items:flex-end">
+      <div class="sec-lbl">VIN &amp; Paint Code</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1">
+        <input id="fVin" type="text" maxlength="17" placeholder="17-char VIN (auto-reads via OBD2)" style="max-width:230px;text-transform:uppercase;font-family:monospace">
+        <button class="primary" onclick="matchVinWeb()">Match VIN</button>
+        <input id="fExtPnt" type="text" maxlength="12" placeholder="EXT PNT (YN, UH, G2, NZ...)" style="max-width:170px;text-transform:uppercase">
+        <button onclick="matchPaintWeb()">Match Paint</button>
+        <span id="vinMsg" style="font-size:11px;color:var(--green)"></span>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:4px">
+      OBD2 Mode 09 02 reads your VIN automatically to lock Gen 1/2, Year &amp; Drivetrain. Ford keeps Exterior Paint on the driver door-jamb sticker (<b>EXT PNT</b>) rather than inside the 17-digit VIN.
+    </div>
+    <div class="sec-row">
+      <div class="sec-lbl">Wheel Options</div>
+      <div id="wheelBtns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    </div>
+    <div class="sec-row">
+      <div class="sec-lbl">Attach Own Photo</div>
+      <input type="file" id="photoFileInput" accept="image/*" style="display:none" onchange="uploadMyPhoto(this)">
+      <button class="primary" onclick="document.getElementById('photoFileInput').click()">Upload My Escape Photo</button>
+      <button id="btnUseModel" onclick="useEscapeModel()">Use Cartoon Model</button>
+      <span id="photoMsg" style="font-size:11px;color:var(--muted)"></span>
+    </div>
+    <div class="sec-row">
+      <div class="sec-lbl">Dashboard Theme</div>
+      <button id="th_sanjunipero" onclick="setTheme('sanjunipero')">San Junipero</button>
+      <button id="th_oem" onclick="setTheme('oem')">OEM Hybrid</button>
+      <button id="th_carbon" onclick="setTheme('carbon')">Midnight Carbon</button>
+      <button id="th_amber" onclick="setTheme('amber')">Night Amber</button>
+    </div>
+    <div class="sec-row">
+      <div class="sec-lbl">HUD Color</div>
+      <div id="hudSwatches" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"></div>
+    </div>
+    <div class="sec-row">
+      <div class="sec-lbl">HUD Mirror Mode</div>
+      <button id="mir_2" onclick="setMirror(2)">Normal (Upright)</button>
+      <button id="mir_0" onclick="setMirror(0)">HUD ↕ (Windshield)</button>
+      <button id="mir_1" onclick="setMirror(1)">Flip ↔</button>
+    </div>
+  </div>
+
+  <!-- Multi-Module Trouble Code (DTC) Reader Panel -->
+  <div id="dtcPanel" class="drawer open">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <h3 style="margin:0">Multi-Module Trouble Code Scanner (PCM · TCM · BECM · ABS · IC · GEM · RCM)</h3>
+        <div id="dtcStatus" style="font-size:12px;color:var(--muted);margin-top:3px">Click "Scan All Modules" with ignition ON (KOEO or READY) to read codes from all Escape Hybrid ECUs.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">
+        <button id="btnScanDtc" class="primary" onclick="scanDtcs()">Scan All Modules</button>
+        <button class="danger" onclick="clearDtcs()">Clear All Codes</button>
+      </div>
+    </div>
+    <div id="dtcGrid" class="dtc-grid"></div>
+  </div>
+
+  <!-- Universal OBD2 (BT / Wi-Fi / Demo) & Maintenance Settings -->
+  <div id="settingsDrawer" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>OBD2 Adapter (Bluetooth / Wi-Fi) &amp; Maintenance</h3>
+      <span id="saveMsg" style="font-size:12px;color:var(--green)"></span>
+    </div>
+    <div class="form-grid">
+      <div>
+        <label>OBD2 Connection Mode</label>
+        <select id="fConnMode">
+          <option value="bluetooth">Bluetooth OBD2 (ELM327 / vLinker / OBDLink)</option>
+          <option value="tcp">Wi-Fi TCP OBD2 Reader</option>
+          <option value="demo">Demo Mode (Simulated FEH Drive)</option>
+        </select>
+      </div>
+      <div><label>Wi-Fi OBD2 IP</label><input id="fTcpHost" type="text" placeholder="192.168.0.10"></div>
+      <div><label>Wi-Fi OBD2 Port</label><input id="fTcpPort" type="number" placeholder="35000"></div>
+      <div><label>Vehicle Title</label><input id="fVname" type="text" placeholder="2006 Ford Escape Hybrid"></div>
+      <div><label>License Plate (optional)</label><input id="fPlate" type="text"></div>
+      <div>
+        <label>Drivetrain</label>
+        <select id="fDrive"><option value="AWD">AWD</option><option value="FWD">FWD</option></select>
+      </div>
+      <div><label>Current Odometer (mi)</label><input id="fOdo" type="number" step="0.1"></div>
+      <div><label>Last Oil Change (mi)</label><input id="fLastOilMi" type="number" step="0.1"></div>
+      <div><label>Last Oil Change Date</label><input id="fLastOilDate" type="text" placeholder="YYYY-MM-DD"></div>
+      <div><label>Oil Interval (mi)</label><input id="fIntMi" type="number"></div>
+      <div style="grid-column:span 2"><label>12V Alert Push URL (optional, separate device — e.g. https://ntfy.sh/my-escape-12v)</label><input id="fPushUrl" type="text" placeholder="Leave blank to disable separate-device push"></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary" onclick="saveSettings()">Save &amp; Apply</button>
+      <button onclick="testPushWeb()">Test 12V Push</button>
+      <button onclick="resetTrip()">Reset Live Trip</button>
+      <button onclick="togglePanel('settingsDrawer')">Close</button>
+    </div>
+  </div>
+
+  <!-- Dashboard-Only 12V Battery Alert Banner (hidden when healthy; never flashed on driving HUD) -->
+  <div id="alert12vBanner" class="card" style="display:none;margin-bottom:14px;border-color:var(--red);background:rgba(255,59,107,0.12);color:var(--red);font-weight:700;font-size:.86rem;"></div>
+
+  <!-- 6 FEH KPI Cards -->
+  <div class="kpis">
+    <div class="card">
+      <div class="k-label" id="mpgLbl">7-Day Avg MPG</div>
+      <div class="k-val c-green" id="kMpg">--</div>
+      <div class="k-sub" id="kMpgSub">-- mi &bull; -- gal</div>
+    </div>
+    <div class="card">
+      <div class="k-label">Estimated Odometer</div>
+      <div class="k-val c-cyan" id="kOdo">--</div>
+      <div class="k-sub" id="kOdoSub">-- trips logged</div>
+    </div>
+    <div class="card">
+      <div class="k-label">Oil Life Remaining</div>
+      <div class="k-val" id="kOil">--</div>
+      <div class="k-sub" id="kOilSub">--</div>
+      <div class="bar-track"><div id="oilBar" class="bar-fill" style="width:0%;background:var(--green)"></div></div>
+    </div>
+    <div class="card">
+      <div class="k-label">EV Mode Share</div>
+      <div class="k-val" id="kEv">--%</div>
+      <div class="k-sub">Gas engine off while active</div>
+    </div>
+    <div class="card">
+      <div class="k-label">HV Balance (ΔV)</div>
+      <div class="k-val" id="kDv">-- V</div>
+      <div class="k-sub" id="kDvSub">Peak -- V</div>
+    </div>
+    <div class="card">
+      <div class="k-label">HV Peak Pack Temp</div>
+      <div class="k-val" id="kTemp">-- °F</div>
+      <div class="k-sub">Safe &lt; 95 °F</div>
+    </div>
+  </div>
+
+  <!-- 25-Stick HV Health, MECS Pump, Rear Blend Door & 1-Tap Health Report -->
+  <div class="card" style="margin-bottom:14px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <div>
+        <h3 style="margin:0;font-size:.95rem">25-Stick HV Pack, MECS Pump, Blend Door &amp; Health Report</h3>
+        <div id="stickNote" style="font-size:11px;color:var(--muted);margin-top:2px">Tap Scan 25 Sticks with ignition ON (or Demo Mode) to inspect all 25 NiMH sticks.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button id="btnScanSticks" class="primary" onclick="scanSticks()">Scan 25 HV Sticks</button>
+        <a class="csv-link" href="/api/health_report" target="_blank" style="display:inline-flex;align-items:center;padding:6px 11px;border-radius:8px;border:1px solid var(--border);text-decoration:none;font-weight:700">Health Report (.txt)</a>
+      </div>
+    </div>
+    <canvas id="stickChart" class="chart-canvas" style="height:170px"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px">
+      <div style="background:rgba(0,0,0,0.22);border:1px solid var(--border);border-radius:10px;padding:10px">
+        <div class="k-label">MECS Pump &amp; Inverter (7E1)</div>
+        <div style="font-size:1.15rem;font-weight:800;margin-top:3px" id="wMecs">-- °F</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px" id="wMecsSub">Peak -- &bull; MG2/MG1 --</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.22);border:1px solid var(--border);border-radius:10px;padding:10px">
+        <div class="k-label">HV Blend Door &amp; Cooling</div>
+        <div style="font-size:1.15rem;font-weight:800;margin-top:3px" id="wBlend">--</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px" id="wBlendSub">Max/Min -- &bull; Spread --</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.22);border:1px solid var(--border);border-radius:10px;padding:10px">
+        <div class="k-label">12V Battery &amp; DC-DC</div>
+        <div style="font-size:1.15rem;font-weight:800;margin-top:3px" id="w12v">-- V</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px" id="w12vSub">Min -- V &bull; Dashboard alert only</div>
+      </div>
+    </div>
+    <div id="blendLogBox" style="margin-top:10px;font-family:monospace;font-size:11px;color:var(--amber);white-space:pre-wrap;display:none"></div>
+  </div>
+
+  <!-- Vehicle Specs Sheet & Top 5 All-Time 0-60 mph -->
+  <div class="charts" style="margin-bottom:14px">
+    <div class="card">
+      <div class="chart-title">
+        <h3>Top 5 All-Time 0–60 mph</h3>
+        <span id="perfTimerLbl" style="color:var(--cyan);font-weight:700">Stop to arm</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>0–60 Time</th><th>Date</th><th>Peak EV</th><th>SoC</th><th>ΔV</th></tr></thead>
+          <tbody id="top5Body"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="csv-link" href="/logs/top5_0to60.txt" target="_blank">Download Plain Text (top5_0to60.txt)</a>
+        <button onclick="clearTop5Web()" style="font-size:11px;padding:4px 9px">Clear Top 5</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chart-title"><h3 id="specsTitle">Escape Hybrid Factory Specs</h3><span id="specsBadge">--</span></div>
+      <pre id="specsBody" style="margin:0;font-family:monospace;font-size:11.5px;line-height:1.55;color:var(--text);white-space:pre-wrap"></pre>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts">
+    <div class="card">
+      <div class="chart-title"><h3>Fuel Economy by Trip (MPG)</h3><span>Dashed line = 25 MPG benchmark</span></div>
+      <canvas id="mpgChart" class="chart-canvas"></canvas>
+    </div>
+    <div class="card">
+      <div class="chart-title"><h3>HV Battery Module Spread (ΔV)</h3><span>Avg (green) &amp; Peak (amber) &bull; 0.50 V watch</span></div>
+      <canvas id="dvChart" class="chart-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Recorded Trips -->
+  <div class="card">
+    <div class="chart-title"><h3>Recorded Trips (Stored On-Device)</h3><span id="tripCountLbl">--</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date / Time</th><th>Distance</th><th>Fuel</th><th>Avg MPG</th><th>EV %</th><th>Avg ΔV</th><th>Peak ΔV</th><th>Peak Temp</th><th>CSV</th></tr>
+        </thead>
+        <tbody id="tripBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Support / PayPal Donation Footer -->
+  <div class="card" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div style="font-weight:700;font-size:.95rem;">Support FEH Companion</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:2px;">Free &amp; open for Gen 1 &amp; Gen 2 Ford Escape Hybrid owners &bull; paypal.me/tipforme999</div>
+    </div>
+    <a href="https://paypal.me/tipforme999" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:var(--cyan);color:#061018;font-weight:700;font-size:.82rem;text-decoration:none;letter-spacing:.02em;">
+      Donate via PayPal &rarr;
+    </a>
+  </div>
+</div>
+
+<script>
+const PAINT_COLORS = [
+  { id:'silver', name:'Silver Metallic', hex:'#cfd6df' },
+  { id:'black',  name:'Tuxedo Black',    hex:'#222730' },
+  { id:'white',  name:'Oxford White',    hex:'#f3f6fa' },
+  { id:'grey',   name:'Sterling Grey',   hex:'#6b7582' },
+  { id:'red',    name:'Redfire Red',     hex:'#b81d2c' },
+  { id:'green',  name:'Kiwi Green',      hex:'#6f9f4b' },
+  { id:'blue',   name:'Blue Flame',      hex:'#1c63c9' },
+  { id:'gold',   name:'Pueblo Gold',     hex:'#c4a672' },
+];
+const WHEEL_OPTS = [
+  { id:'oem',      label:'OEM 5-Spoke' },
+  { id:'black5',   label:'Black 5-Spoke' },
+  { id:'gunmetal', label:'Gunmetal Split' },
+  { id:'bbs',      label:'Silver BBS Mesh' },
+  { id:'bronze',   label:'Bronze Rally' },
+  { id:'steelie',  label:'Winter Steelies' },
+];
+const RIMS = {
+  gen1: [[0.4700, 0.7340, 0.0365, 0.0880], [0.8165, 0.6635, 0.0255, 0.0720]],
+  gen2: [[0.5335, 0.7355, 0.0355, 0.0910], [0.8130, 0.6745, 0.0245, 0.0720]],
+};
+const HUD_COLORS = ['#34ff76','#05f2ff','#ff2ec4','#b967ff','#ffb829','#f4f8ff','#ff3b5c','#66b3ff'];
+
+let currentDays = 7;
+let lastData = null;
+let curGen = 'gen1';
+let curColorId = 'silver';
+let curPaintHex = '#cfd6df';
+let curWheel = 'oem';
+let curUseCustom = false;
+let curCustomVer = 0;
+let curTheme = 'sanjunipero';
+let curHudHex = '#34ff76';
+let curSniff = false;
+
+const PRESET_IDS = new Set(['silver','black','white','grey','red','green','blue','gold']);
+const IMG = {};
+function loadAssetImg(filename) {
+  if (IMG[filename]) return IMG[filename];
+  const im = new Image();
+  im.onload = () => drawVehicle();
+  im.src = '/assets/' + filename;
+  IMG[filename] = im;
+  return im;
+}
+['gen1_mask.png','gen2_mask.png','wheel_black5.png','wheel_gunmetal.png','wheel_bbs.png','wheel_bronze.png','wheel_steelie.png'].forEach(loadAssetImg);
+
+function drawVehicle() {
+  const cv = document.getElementById('carCanvas');
+  const photo = document.getElementById('customPhotoImg');
+  if (curUseCustom) {
+    cv.style.display = 'none';
+    photo.style.display = 'block';
+    const want = '/custom_photo.jpg?v=' + curCustomVer;
+    if (!photo.src.endsWith(want)) photo.src = want;
+    return;
+  }
+  photo.style.display = 'none';
+  cv.style.display = 'block';
+
+  const isPreset = PRESET_IDS.has(curColorId);
+  const carFile = curGen + '_' + (isPreset ? curColorId : 'silver') + '.webp';
+  const car = loadAssetImg(carFile);
+  if (!car || !car.complete || !car.naturalWidth) return;
+
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(car, 0, 0, w, h);
+
+  // 1. Only use live mask tinting if the user picked an arbitrary custom hex color
+  if (!isPreset) {
+    const mask = IMG[curGen + '_mask.png'];
+    if (mask && mask.complete && mask.naturalWidth) {
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const octx = off.getContext('2d');
+      octx.drawImage(car, 0, 0, w, h);
+      octx.globalCompositeOperation = 'multiply';
+      octx.fillStyle = curPaintHex;
+      octx.fillRect(0, 0, w, h);
+      octx.globalCompositeOperation = 'screen';
+      octx.globalAlpha = 0.24;
+      octx.drawImage(car, 0, 0, w, h);
+      octx.globalAlpha = 1.0;
+      octx.globalCompositeOperation = 'destination-in';
+      octx.drawImage(mask, 0, 0, w, h);
+      ctx.drawImage(off, 0, 0, w, h);
+    }
+  }
+
+  // 2. Perspective-aligned wheel sprite swap
+  if (curWheel !== 'oem') {
+    const rim = IMG['wheel_' + curWheel + '.png'];
+    if (rim && rim.complete && rim.naturalWidth) {
+      const rims = RIMS[curGen] || RIMS.gen1;
+      rims.forEach(([cx, cy, rx, ry]) => {
+        ctx.drawImage(rim, (cx - rx) * w, (cy - ry) * h, rx * 2 * w, ry * 2 * h);
+      });
+    }
+  }
+}
+
+function initSwatches() {
+  const pb = document.getElementById('paintSwatches');
+  pb.innerHTML = PAINT_COLORS.map(c =>
+    `<button class="swatch" id="ps_${c.id}" style="background:${c.hex}" title="${c.name}" onclick="setPaint('${c.id}','${c.hex}')"></button>`
+  ).join('') + `<input type="color" id="customPaint" class="color-input" title="Custom paint color" value="#cfd6df" onchange="setPaint('custom', this.value)">`;
+
+  document.getElementById('wheelBtns').innerHTML = WHEEL_OPTS.map(w =>
+    `<button id="wh_${w.id}" onclick="setWheel('${w.id}')">${w.label}</button>`
+  ).join('');
+
+  const hb = document.getElementById('hudSwatches');
+  hb.innerHTML = HUD_COLORS.map(hex =>
+    `<button class="swatch" id="hs_${hex.slice(1)}" style="background:${hex};width:24px;height:24px" title="HUD ${hex}" onclick="setHudColor('${hex}')"></button>`
+  ).join('') + `<input type="color" id="customHud" class="color-input" style="width:28px;height:28px" title="Custom HUD color" value="#34ff76" onchange="setHudColor(this.value)">`;
+}
+
+async function postSettings(obj) {
+  await fetch('/api/settings', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(obj)
+  });
+}
+
+async function setGen(g) {
+  curGen = (g === 'gen2') ? 'gen2' : 'gen1';
+  curUseCustom = false;
+  document.getElementById('btnGen1').classList.toggle('on', curGen === 'gen1');
+  document.getElementById('btnGen2').classList.toggle('on', curGen === 'gen2');
+  document.getElementById('stageTag').textContent = curGen === 'gen2'
+    ? 'GEN 2 (2008–2012) • 2.5L ATKINSON HYBRID'
+    : 'GEN 1 (2005–2007) • 2.3L ATKINSON HYBRID';
+  drawVehicle();
+  await postSettings({generation: curGen, use_custom_photo: false});
+}
+
+async function setPaint(id, hex) {
+  curColorId = id; curPaintHex = hex; curUseCustom = false;
+  PAINT_COLORS.forEach(c => {
+    const el = document.getElementById('ps_' + c.id);
+    if (el) el.classList.toggle('on', c.id === id);
+  });
+  document.getElementById('customPaint').value = hex;
+  drawVehicle();
+  await postSettings({car_color_id: id, car_color_hex: hex, use_custom_photo: false});
+}
+
+async function setWheel(wId) {
+  curWheel = wId; curUseCustom = false;
+  WHEEL_OPTS.forEach(w => {
+    const el = document.getElementById('wh_' + w.id);
+    if (el) el.classList.toggle('active', w.id === wId);
+  });
+  drawVehicle();
+  await postSettings({wheel_style: wId, use_custom_photo: false});
+}
+
+async function uploadMyPhoto(input) {
+  if (!input.files || !input.files[0]) return;
+  const f = input.files[0];
+  document.getElementById('photoMsg').textContent = 'Uploading...';
+  const res = await fetch('/api/photo', { method: 'POST', body: f });
+  const j = await res.json();
+  if (j.ok) {
+    document.getElementById('photoMsg').textContent = 'Photo saved!';
+    curUseCustom = true;
+    curCustomVer = Date.now();
+    drawVehicle();
+    loadAll();
+  } else {
+    document.getElementById('photoMsg').textContent = 'Upload failed';
+  }
+}
+
+async function useEscapeModel() {
+  curUseCustom = false;
+  drawVehicle();
+  await postSettings({use_custom_photo: false});
+  loadAll();
+}
+
+async function matchVinWeb() {
+  const vin = document.getElementById('fVin').value.trim().toUpperCase();
+  if (vin.length !== 17) {
+    document.getElementById('vinMsg').textContent = 'Enter full 17-character VIN';
+    return;
+  }
+  await postSettings({vin: vin, match_vin: true, use_custom_photo: false});
+  document.getElementById('vinMsg').textContent = 'VIN matched!';
+  loadAll();
+}
+
+async function matchPaintWeb() {
+  const code = document.getElementById('fExtPnt').value.trim().toUpperCase();
+  if (!code) return;
+  await postSettings({ext_paint_code: code, use_custom_photo: false});
+  document.getElementById('vinMsg').textContent = 'Paint code applied!';
+  loadAll();
+}
+
+async function setTheme(th) {
+  curTheme = th;
+  document.body.setAttribute('data-theme', th);
+  ['sanjunipero','oem','carbon','amber'].forEach(t => {
+    const el = document.getElementById('th_' + t);
+    if (el) el.classList.toggle('active', t === th);
+  });
+  await postSettings({dash_theme: th});
+}
+
+async function setHudColor(hex) {
+  curHudHex = hex.toLowerCase();
+  HUD_COLORS.forEach(h => {
+    const el = document.getElementById('hs_' + h.slice(1));
+    if (el) el.classList.toggle('on', h.toLowerCase() === curHudHex);
+  });
+  document.getElementById('customHud').value = curHudHex;
+  await postSettings({hud_color: curHudHex});
+}
+
+async function setMirror(m) {
+  [0,1,2].forEach(i => document.getElementById('mir_' + i).classList.toggle('active', i === m));
+  await postSettings({mirror_mode: m});
+}
+
+async function toggleSniffer() {
+  curSniff = !curSniff;
+  await postSettings({bridge_sniffer: curSniff});
+  loadAll();
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setDays(d) {
+  currentDays = d;
+  ['d7','d30','d365'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById('d' + d).classList.add('active');
+  document.getElementById('mpgLbl').textContent = d === 365 ? 'All-Time Avg MPG' : (d + '-Day Avg MPG');
+  loadAll();
+}
+
+async function scanDtcs() {
+  const b = document.getElementById('btnScanDtc');
+  b.textContent = 'Scanning 7 Modules...';
+  b.disabled = true;
+  document.getElementById('dtcStatus').textContent = 'Querying PCM, TCM, BECM, ABS, IC, GEM, and RCM over CAN...';
+  try {
+    const res = await fetch('/api/dtc/scan', {method: 'POST'});
+    const rep = await res.json();
+    renderDtc(rep);
+  } catch (e) {
+    document.getElementById('dtcStatus').textContent = 'Scan failed: ' + e;
+  } finally {
+    b.textContent = 'Scan All Modules';
+    b.disabled = false;
+  }
+}
+
+async function clearDtcs() {
+  if (!confirm('Clear trouble codes across PCM and all responding Escape Hybrid modules?')) return;
+  document.getElementById('dtcStatus').textContent = 'Clearing codes & rescanning...';
+  const res = await fetch('/api/dtc/clear', {method: 'POST'});
+  renderDtc(await res.json());
+}
+
+function renderDtc(rep) {
+  if (!rep) return;
+  document.getElementById('dtcStatus').textContent = rep.message || 'Ready to scan.';
+  const grid = document.getElementById('dtcGrid');
+  if (!rep.modules || !rep.modules.length) { grid.innerHTML = ''; return; }
+  grid.innerHTML = rep.modules.map(m => {
+    const badge = !m.responded ? '<span class="badge b-dim">NO REPLY</span>'
+      : (m.codes.length === 0 ? '<span class="badge b-ok">OK · 0 DTC</span>'
+      : `<span class="badge b-bad">${m.codes.length} CODE(S)</span>`);
+    const list = m.codes.map(c =>
+      `<div class="dtc-code-item"><b style="color:var(--red)">${c.code}</b> <span class="badge b-warn">${c.kind}</span><div style="color:var(--muted);margin-top:2px">${c.desc}</div></div>`
+    ).join('');
+    return `<div class="dtc-mod"><div class="dtc-mod-hdr"><b>${m.id} <span style="color:var(--muted);font-weight:500;font-size:11px">(${m.header})</span></b>${badge}</div><div style="font-size:11px;color:var(--muted)">${m.name}</div>${list}</div>`;
+  }).join('');
+}
+
+async function oilToday() {
+  if (!confirm('Record an oil change today at current odometer?')) return;
+  await postSettings({oil_changed_now: true});
+  loadAll();
+}
+
+async function resetTrip() {
+  await fetch('/api/reset', {method: 'POST'});
+  loadAll();
+}
+
+async function saveSettings() {
+  const b = {
+    conn_mode: document.getElementById('fConnMode').value,
+    drivetrain: document.getElementById('fDrive').value,
+  };
+  const v = id => document.getElementById(id).value.trim();
+  if (v('fTcpHost')) b.tcp_host = v('fTcpHost');
+  if (v('fTcpPort')) b.tcp_port = parseInt(v('fTcpPort'), 10);
+  if (v('fVname')) b.vehicle_name = v('fVname');
+  b.plate = v('fPlate');
+  if (v('fOdo')) b.odometer = parseFloat(v('fOdo'));
+  if (v('fLastOilMi')) b.last_oil_miles = parseFloat(v('fLastOilMi'));
+  if (v('fLastOilDate')) b.last_oil_date = v('fLastOilDate');
+  if (v('fIntMi')) b.oil_interval_miles = parseInt(v('fIntMi'), 10);
+  b.alert_push_url = v('fPushUrl');
+  await postSettings(b);
+  document.getElementById('saveMsg').textContent = 'Saved!';
+  setTimeout(() => document.getElementById('saveMsg').textContent = '', 2500);
+  loadAll();
+}
+
+async function scanSticks() {
+  const b = document.getElementById('btnScanSticks');
+  b.textContent = 'Scanning 25 Sticks...'; b.disabled = true;
+  try {
+    await fetch('/api/sticks/scan', {method: 'POST'});
+    await loadAll();
+  } finally {
+    b.textContent = 'Scan 25 HV Sticks'; b.disabled = false;
+  }
+}
+
+async function testPushWeb() {
+  await saveSettings();
+  const res = await fetch('/api/push/test', {method: 'POST'});
+  const j = await res.json();
+  document.getElementById('saveMsg').textContent = j.message || 'Done';
+  setTimeout(() => document.getElementById('saveMsg').textContent = '', 4000);
+}
+
+async function clearTop5Web() {
+  if (!confirm('Clear your saved Top 5 0–60 mph leaderboard?')) return;
+  await fetch('/api/perf/clear', {method: 'POST'});
+  loadAll();
+}
+
+async function loadAll() {
+  try {
+    const res = await fetch('/api/dashboard?days=' + currentDays);
+    const data = await res.json();
+    lastData = data;
+    render(data);
+  } catch (e) {}
+}
+
+function render(d) {
+  const lv = d.live || {};
+  const s = d.summary || {};
+  const c = d.config || {};
+
+  // Sync visual preferences
+  if (c.dash_theme && c.dash_theme !== curTheme) {
+    curTheme = c.dash_theme;
+    document.body.setAttribute('data-theme', curTheme);
+  }
+  ['sanjunipero','oem','carbon','amber'].forEach(t => {
+    const el = document.getElementById('th_' + t);
+    if (el) el.classList.toggle('active', t === curTheme);
+  });
+  let needRedraw = false;
+  if (c.generation && c.generation !== curGen) { curGen = c.generation; needRedraw = true; }
+  if (c.car_color_id && c.car_color_id !== curColorId) { curColorId = c.car_color_id; needRedraw = true; }
+  if (c.car_color_hex && c.car_color_hex !== curPaintHex) { curPaintHex = c.car_color_hex; needRedraw = true; }
+  if (c.wheel_style && c.wheel_style !== curWheel) { curWheel = c.wheel_style; needRedraw = true; }
+  if (!!c.use_custom_photo !== curUseCustom || (c.custom_photo_ver && c.custom_photo_ver !== curCustomVer)) {
+    curUseCustom = !!c.use_custom_photo;
+    curCustomVer = c.custom_photo_ver || 0;
+    needRedraw = true;
+  }
+  document.getElementById('btnGen1').classList.toggle('on', curGen === 'gen1');
+  document.getElementById('btnGen2').classList.toggle('on', curGen === 'gen2');
+  document.getElementById('stageTag').textContent = curUseCustom
+    ? 'MY ESCAPE HYBRID • CUSTOM PHOTO'
+    : (c.vin_summary ? c.vin_summary.toUpperCase()
+      : (curGen === 'gen2' ? 'GEN 2 (2008–2012) • 2.5L ATKINSON HYBRID' : 'GEN 1 (2005–2007) • 2.3L ATKINSON HYBRID'));
+  const elVin = document.getElementById('fVin');
+  if (elVin && document.activeElement !== elVin && c.vin) elVin.value = c.vin;
+  const elPnt = document.getElementById('fExtPnt');
+  if (elPnt && document.activeElement !== elPnt && c.ext_paint_code) elPnt.value = c.ext_paint_code;
+  PAINT_COLORS.forEach(p => {
+    const el = document.getElementById('ps_' + p.id);
+    if (el) el.classList.toggle('on', !curUseCustom && p.id === curColorId);
+  });
+  WHEEL_OPTS.forEach(w => {
+    const el = document.getElementById('wh_' + w.id);
+    if (el) el.classList.toggle('active', !curUseCustom && w.id === curWheel);
+  });
+  document.getElementById('btnUseModel').classList.toggle('active', !curUseCustom);
+  document.getElementById('customPaint').value = curPaintHex;
+  if (needRedraw) drawVehicle();
+
+  if (c.hud_color) {
+    curHudHex = c.hud_color.toLowerCase();
+    HUD_COLORS.forEach(h => {
+      const el = document.getElementById('hs_' + h.slice(1));
+      if (el) el.classList.toggle('on', h.toLowerCase() === curHudHex);
+    });
+    document.getElementById('customHud').value = curHudHex;
+  }
+  if (c.mirror_mode != null) [0,1,2].forEach(i => document.getElementById('mir_' + i).classList.toggle('active', i === c.mirror_mode));
+
+  const ipStr = c.lan_ip && c.lan_ip !== 'no-wifi' ? c.lan_ip : '127.0.0.1';
+  document.getElementById('chipHost').textContent = ipStr + ':8088';
+
+  document.getElementById('hdrName').textContent = c.vehicle_name || 'Ford Escape Hybrid';
+  const plateStr = c.plate ? (' • ' + c.plate) : '';
+  document.getElementById('subLine').textContent =
+    `${curGen === 'gen2' ? 'Gen 2 (08–12)' : 'Gen 1 (05–07)'} ${c.drivetrain || 'AWD'}${plateStr} • Mode: ${(c.conn_mode || 'bt').toUpperCase()} • BECM ${lv.becmHdr || '745'}`;
+
+  const pill = document.getElementById('connPill');
+  const banner = document.getElementById('liveBanner');
+  if (lv.connected) {
+    pill.className = lv.demoMode ? 'pill demo' : 'pill live';
+    document.getElementById('connText').textContent = lv.demoMode ? 'DEMO LIVE' : 'LIVE OBD2';
+    banner.classList.add('show');
+    document.getElementById('lvSpd').textContent = Math.round(lv.speedMph || 0) + ' mph';
+    document.getElementById('lvSoc').textContent = lv.usableSoc != null ? Math.round(lv.usableSoc) + '%' : '--%';
+    document.getElementById('lvKw').textContent = lv.packKw != null ? (lv.packKw >= 0 ? '+' : '') + lv.packKw.toFixed(1) + ' kW' : '--';
+    document.getElementById('lvTemp').textContent = lv.battTempF != null ? Math.round(lv.battTempF) + ' °F' : '--';
+    document.getElementById('lvDv').textContent = lv.deltaModV != null ? lv.deltaModV.toFixed(2) + ' V' : '--';
+    document.getElementById('lvMpg').textContent = lv.rollingMpg != null ? lv.rollingMpg.toFixed(1) + ' MPG' : '--';
+    document.getElementById('lvEct').textContent = `${lv.ectF != null ? Math.round(lv.ectF) + '°F' : '--'} / ${lv.batt12V != null ? lv.batt12V.toFixed(1) + 'V' : '--'}`;
+    document.getElementById('chipMode').textContent = (lv.packAmps || 0) > 2 ? 'REGEN' : (lv.evMode ? 'EV MODE' : 'HYBRID');
+  } else {
+    pill.className = 'pill';
+    document.getElementById('connText').textContent = 'STANDBY';
+    banner.classList.remove('show');
+    document.getElementById('chipMode').textContent = 'HYBRID READY';
+  }
+
+  document.getElementById('chipHv').textContent = s.avg_dv != null
+    ? `Δ${s.avg_dv.toFixed(2)}V ${s.avg_dv < 0.25 ? 'OK' : 'WATCH'}` : 'STANDBY';
+
+  if (d.dtc && d.dtc.modules && d.dtc.modules.length) renderDtc(d.dtc);
+
+  const mpgEl = document.getElementById('kMpg');
+  mpgEl.textContent = s.avg_mpg != null ? s.avg_mpg.toFixed(1) + ' MPG' : '--';
+  mpgEl.className = 'k-val ' + (s.avg_mpg == null ? '' : (s.avg_mpg >= 25 ? 'c-green' : (s.avg_mpg >= 20 ? 'c-amber' : 'c-red')));
+  document.getElementById('kMpgSub').textContent = `${(s.miles||0).toFixed(1)} mi • ${(s.gallons||0).toFixed(2)} gal`;
+
+  document.getElementById('kOdo').textContent = s.odometer != null ? Math.round(s.odometer).toLocaleString() + ' mi' : '--';
+  document.getElementById('kOdoSub').textContent = `${s.trips||0} trips in window • ${s.total_archived||0} saved`;
+
+  const kOil = document.getElementById('kOil'), oilBar = document.getElementById('oilBar');
+  if (s.oil_pct != null) {
+    const cls = s.oil_pct <= 10 ? 'c-red' : (s.oil_pct <= 25 ? 'c-amber' : 'c-green');
+    kOil.textContent = Math.round(s.oil_pct) + '%';
+    kOil.className = 'k-val ' + cls;
+    oilBar.style.width = s.oil_pct + '%';
+    oilBar.style.background = s.oil_pct <= 10 ? 'var(--red)' : (s.oil_pct <= 25 ? 'var(--amber)' : 'var(--green)');
+    document.getElementById('kOilSub').textContent = `${s.oil_status} • ${Math.round(s.miles_until_oil)} mi left`;
+  } else {
+    kOil.textContent = '--'; kOil.className = 'k-val c-amber';
+    document.getElementById('kOilSub').textContent = 'Set in OBD2 & Maintenance';
+  }
+
+  document.getElementById('kEv').textContent = s.ev_pct != null ? s.ev_pct.toFixed(1) + '%' : '--%';
+
+  const kDv = document.getElementById('kDv');
+  kDv.textContent = s.avg_dv != null ? s.avg_dv.toFixed(3) + ' V' : '-- V';
+  kDv.className = 'k-val ' + (s.avg_dv == null ? '' : (s.avg_dv <= 0.18 ? 'c-green' : (s.avg_dv <= 0.35 ? 'c-amber' : 'c-red')));
+  document.getElementById('kDvSub').textContent = s.max_dv != null ? `Peak ${s.max_dv.toFixed(3)} V` : 'No samples';
+
+  const kTemp = document.getElementById('kTemp');
+  kTemp.textContent = s.peak_temp_f != null ? s.peak_temp_f.toFixed(1) + ' °F' : '-- °F';
+  kTemp.className = 'k-val ' + (s.peak_temp_f == null ? '' : (s.peak_temp_f < 95 ? 'c-cyan' : (s.peak_temp_f < 105 ? 'c-amber' : 'c-red')));
+
+  if (!document.getElementById('settingsDrawer').classList.contains('open')) {
+    document.getElementById('fConnMode').value = c.conn_mode || 'bluetooth';
+    document.getElementById('fTcpHost').value = c.tcp_host || '192.168.0.10';
+    document.getElementById('fTcpPort').value = c.tcp_port || 35000;
+    document.getElementById('fVname').value = c.vehicle_name || 'Ford Escape Hybrid';
+    document.getElementById('fPlate').value = c.plate || '';
+    document.getElementById('fDrive').value = c.drivetrain || 'AWD';
+    document.getElementById('fOdo').value = s.odometer ?? '';
+    document.getElementById('fLastOilMi').value = c.last_oil_miles ?? '';
+    document.getElementById('fLastOilDate').value = c.last_oil_date ?? '';
+    document.getElementById('fIntMi').value = c.oil_interval_miles ?? 6214;
+    document.getElementById('fPushUrl').value = c.alert_push_url ?? '';
+  }
+
+  // Dashboard-only 12V Battery Alert Banner
+  const b12 = document.getElementById('alert12vBanner');
+  const s12 = lv.batt12VStatus || 'STANDBY';
+  const warn12 = s12.includes('WEAK') || s12.includes('LOW') || s12.includes('WATCH');
+  if (warn12 && lv.batt12V != null) {
+    b12.style.display = 'block';
+    b12.textContent = `⚠ 12V Battery Alert: ${lv.batt12V.toFixed(2)} V (${s12}) — Check 12V battery or DC-DC converter.`;
+  } else {
+    b12.style.display = 'none';
+  }
+
+  // MECS Pump, Blend Door & 12V Cards
+  const wMecs = document.getElementById('wMecs');
+  wMecs.textContent = lv.mecsTempF != null ? `${lv.mecsTempF.toFixed(1)} °F` : '-- °F';
+  wMecs.className = (lv.mecsStatus||'').includes('CHECK') ? 'c-red' : ((lv.mecsStatus||'').includes('WARM') ? 'c-amber' : 'c-green');
+  document.getElementById('wMecsSub').textContent = `${lv.mecsStatus||'STANDBY'} • Peak ${lv.peakMecsTempF!=null?lv.peakMecsTempF.toFixed(0)+'°F':'--'} • MG2 ${lv.mg2TempF!=null?lv.mg2TempF.toFixed(0)+'°F':'--'}`;
+
+  const wBlend = document.getElementById('wBlend');
+  wBlend.textContent = lv.blendDoorStatus || 'STANDBY';
+  wBlend.className = (lv.blendDoorStatus||'').includes('CHECK') ? 'c-red' : ((lv.blendDoorStatus||'').includes('WARM') ? 'c-amber' : 'c-green');
+  document.getElementById('wBlendSub').textContent = `Max ${lv.battTempMaxF!=null?lv.battTempMaxF.toFixed(1)+'°F':'--'} • Min ${lv.battTempMinF!=null?lv.battTempMinF.toFixed(1)+'°F':'--'} • Spread ${lv.battTempSpreadF!=null?lv.battTempSpreadF.toFixed(1)+'°F':'--'}`;
+
+  const w12 = document.getElementById('w12v');
+  w12.textContent = lv.batt12V != null ? `${lv.batt12V.toFixed(2)} V` : '-- V';
+  w12.className = warn12 ? 'c-red' : 'c-green';
+  document.getElementById('w12vSub').textContent = `${s12} • Session Min ${lv.minBatt12V!=null?lv.minBatt12V.toFixed(2)+'V':'--'}`;
+
+  const blBox = document.getElementById('blendLogBox');
+  const blLines = d.blend_log || [];
+  if (blLines.length) {
+    blBox.style.display = 'block';
+    blBox.textContent = 'Recent Blend-Door / Cooling Log (hv_blend_door_health.log):\n' + blLines.join('\n');
+  } else {
+    blBox.style.display = 'none';
+  }
+
+  // Top 5 0-60 mph & Factory Specs Sheet
+  document.getElementById('perfTimerLbl').textContent = lv.zeroToSixtyStatus || 'Stop to arm';
+  const top5 = d.top5_0to60 || [];
+  document.getElementById('top5Body').innerHTML = top5.length === 0
+    ? '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:12px">No 0–60 runs logged yet — stop completely to auto-arm timer.</td></tr>'
+    : top5.map(r => `<tr><td><b>#${r.rank}</b></td><td style="font-weight:800;color:var(--cyan)">${r.sec.toFixed(2)} s</td><td>${r.date}</td><td>${r.peak_kw.toFixed(1)} kW</td><td>${r.soc.toFixed(0)}%</td><td>${r.dv.toFixed(2)} V</td></tr>`).join('');
+
+  const isG2 = curGen === 'gen2';
+  document.getElementById('specsTitle').textContent = isG2 ? 'Gen 2 (2008–2012) Factory Specs' : 'Gen 1 (2005–2007) Factory Specs';
+  document.getElementById('specsBadge').textContent = c.drivetrain || '4WD';
+  document.getElementById('specsBody').textContent = [
+    `Vehicle       : ${c.vehicle_name || 'Ford Escape Hybrid'}`,
+    c.vin ? `VIN           : ${c.vin}` : null,
+    `Engine        : ${isG2 ? '2.5L Duratec I4 Atkinson (08: 2.3L)' : '2.3L Duratec I4 Atkinson'}`,
+    `Net Output    : ${isG2 ? '177 hp combined (153 ICE + 94 EV)' : '155 hp combined (133 ICE + 94 EV)'}`,
+    `HV Battery    : 330V NiMH (250 cells / 25 sticks)`,
+    `BECM / TCM    : ${isG2 ? '7E4 / 745' : '745'}  |  MECS Pump Loop: 7E1 (Max 150 °F)`,
+    `EV Speed Cap  : ${isG2 ? '~44 mph EV glide' : '~40 mph EV glide'}`,
+    `Engine Oil    : ${isG2 ? '5.3 qt 5W-20 Synthetic' : '4.5 qt 5W-20 Synthetic'}`,
+    `Wheels / Bolt : 16x7" Alloy • 5x114.3 mm • P235/70R16`,
+    `Stock 0–60    : ${isG2 ? '~9.8–10.5 s' : '~10.4–11.2 s'}`
+  ].filter(Boolean).join('\n');
+
+  drawStickChart(d.sticks || {});
+
+  const trips = d.trips || [];
+  document.getElementById('tripCountLbl').textContent = `${trips.length} drive(s) in window`;
+  document.getElementById('tripBody').innerHTML = trips.length === 0
+    ? '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:18px">No drives logged yet — connect Bluetooth/Wi-Fi OBD2 or switch to Demo Mode to preview live gauges.</td></tr>'
+    : trips.map(t => {
+        const dvCls = t.max_dv == null ? 'b-ok' : (t.max_dv < 0.40 ? 'b-ok' : (t.max_dv < 0.70 ? 'b-warn' : 'b-bad'));
+        return `<tr>
+          <td><b>${t.date}</b> <span style="color:var(--muted)">${t.time}</span></td>
+          <td>${t.miles.toFixed(2)} mi</td>
+          <td>${t.gallons.toFixed(3)} gal</td>
+          <td style="font-weight:700;color:${t.mpg >= 25 ? 'var(--green)' : 'var(--amber)'}">${t.mpg != null ? t.mpg.toFixed(1) + ' MPG' : 'EV'}</td>
+          <td>${t.ev_pct.toFixed(1)}%</td>
+          <td>${t.avg_dv != null ? t.avg_dv.toFixed(3) + ' V' : '--'}</td>
+          <td><span class="badge ${dvCls}">${t.max_dv != null ? t.max_dv.toFixed(3) + ' V' : '--'}</span></td>
+          <td>${t.max_temp_f != null ? t.max_temp_f.toFixed(1) + ' °F' : '--'}</td>
+          <td><a class="csv-link" href="/logs/${encodeURIComponent(t.name)}">CSV</a></td>
+        </tr>`;
+      }).join('');
+
+  drawMpgChart(trips.slice().reverse());
+  drawDvChart(trips.slice().reverse());
+}
+
+function prepCanvas(id) {
+  const cv = document.getElementById(id);
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 380, h = cv.clientHeight || 190;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+  return {ctx, w, h};
+}
+
+function drawMpgChart(trips) {
+  const {ctx, w, h} = prepCanvas('mpgChart');
+  const padL = 34, padR = 12, padT = 14, padB = 26, gw = w - padL - padR, gh = h - padT - padB, maxY = 45;
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+  [0, 15, 30, 45].forEach(v => {
+    const y = padT + gh * (1 - v / maxY);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillStyle = '#9aa0b4'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+    ctx.fillText(String(v), padL - 6, y + 3);
+  });
+  const y25 = padT + gh * (1 - 25 / maxY);
+  ctx.save(); ctx.setLineDash([5,5]); ctx.strokeStyle = 'rgba(46,249,184,0.5)';
+  ctx.beginPath(); ctx.moveTo(padL, y25); ctx.lineTo(w - padR, y25); ctx.stroke(); ctx.restore();
+  const recent = trips.slice(-14);
+  if (!recent.length) return;
+  const step = gw / recent.length, bw = Math.min(34, step * 0.66);
+  recent.forEach((t, i) => {
+    const val = t.mpg != null ? Math.min(maxY, t.mpg) : maxY;
+    const bh = Math.max(3, gh * (val / maxY));
+    const x = padL + i * step + (step - bw) / 2, y = padT + gh - bh;
+    ctx.fillStyle = t.mpg == null ? '#05f2ff' : (t.mpg >= 28 ? '#2ef9b8' : (t.mpg >= 22 ? '#b967ff' : '#ff9e64'));
+    ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = '#f0f4ff'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(t.mpg != null ? t.mpg.toFixed(0) : 'EV', x + bw/2, y - 4);
+    ctx.fillStyle = '#9aa0b4'; ctx.fillText(t.date.slice(5), x + bw/2, h - 8);
+  });
+}
+
+function drawDvChart(trips) {
+  const {ctx, w, h} = prepCanvas('dvChart');
+  const padL = 38, padR = 12, padT = 14, padB = 26, gw = w - padL - padR, gh = h - padT - padB;
+  const valid = trips.filter(t => t.avg_dv != null).slice(-14);
+  const maxY = Math.max(0.6, ...valid.map(t => (t.max_dv || 0) * 1.15));
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+  [0, 0.25, 0.5].forEach(v => {
+    if (v > maxY) return;
+    const y = padT + gh * (1 - v / maxY);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillStyle = '#9aa0b4'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+    ctx.fillText(v.toFixed(2), padL - 5, y + 3);
+  });
+  const y50 = padT + gh * (1 - 0.5 / maxY);
+  ctx.save(); ctx.setLineDash([5,5]); ctx.strokeStyle = 'rgba(255,158,100,0.6)';
+  ctx.beginPath(); ctx.moveTo(padL, y50); ctx.lineTo(w - padR, y50); ctx.stroke(); ctx.restore();
+  if (!valid.length) return;
+  const step = gw / valid.length, bw = Math.min(26, step * 0.56);
+  valid.forEach((t, i) => {
+    const cx = padL + i * step + step / 2;
+    const ph = Math.max(3, gh * (Math.min(maxY, t.max_dv || t.avg_dv) / maxY));
+    ctx.fillStyle = (t.max_dv||0) >= 0.6 ? 'rgba(255,59,107,0.52)' : 'rgba(255,158,100,0.42)';
+    ctx.fillRect(cx - bw/2, padT + gh - ph, bw, ph);
+    const ah = Math.max(3, gh * (Math.min(maxY, t.avg_dv) / maxY));
+    ctx.fillStyle = '#2ef9b8';
+    ctx.fillRect(cx - bw/2, padT + gh - ah, bw, ah);
+    ctx.fillStyle = '#9aa0b4'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(t.date.slice(5), cx, h - 8);
+  });
+}
+
+function drawStickChart(st) {
+  document.getElementById('stickNote').textContent = st.note || 'Tap Scan 25 HV Sticks with ignition ON.';
+  const {ctx, w, h} = prepCanvas('stickChart');
+  const volts = (st.volts || []).filter(v => v != null);
+  if (!st.valid || volts.length < 25) {
+    ctx.fillStyle = '#05f2ff'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
+    const pv = st.pack_volts != null ? st.pack_volts.toFixed(1) : '--';
+    const avg = st.pack_volts != null ? (st.pack_volts / 25).toFixed(2) : '--';
+    const dv = st.delta_v != null ? st.delta_v.toFixed(3) : '--';
+    ctx.fillText(`Pack ${pv} V  •  Avg ${avg} V/stick  •  ΔV ${dv} V`, w/2, h*0.44);
+    ctx.fillStyle = '#9aa0b4'; ctx.font = '11px monospace';
+    ctx.fillText(st.note || 'Tap "Scan 25 HV Sticks" with ignition ON', w/2, h*0.64);
+    return;
+  }
+  const minV = Math.min(...volts), maxV = Math.max(...volts);
+  const mean = volts.reduce((a,b) => a + b, 0) / volts.length;
+  const minIdx = volts.indexOf(minV);
+  const lo = Math.min(minV - 0.15, mean - 0.35), hi = Math.max(maxV + 0.15, mean + 0.25);
+  const span = Math.max(0.4, hi - lo);
+  const padL = 14, padR = 14, padT = 22, padB = 22, gw = w - padL - padR, gh = h - padT - padB;
+  ctx.fillStyle = '#f0f4ff'; ctx.font = '11px monospace'; ctx.textAlign = 'left';
+  ctx.fillText(`Mean ${mean.toFixed(2)}V • Weakest: Stick #${minIdx+1} (${minV.toFixed(2)}V) • Spread ${(maxV-minV).toFixed(2)}V${st.simulated?' [DEMO]':''}`, padL, 14);
+  const meanY = padT + gh * (1 - (mean - lo) / span);
+  ctx.save(); ctx.setLineDash([5,5]); ctx.strokeStyle = 'rgba(5,242,255,0.55)';
+  ctx.beginPath(); ctx.moveTo(padL, meanY); ctx.lineTo(w - padR, meanY); ctx.stroke(); ctx.restore();
+  const step = gw / 25, bw = Math.max(4, step * 0.68);
+  volts.forEach((v, i) => {
+    const dev = mean - v;
+    const bh = Math.max(4, gh * ((v - lo) / span));
+    const x = padL + i * step + (step - bw) / 2, y = padT + gh - bh;
+    ctx.fillStyle = dev >= 0.22 ? '#ff3b6b' : (dev >= 0.12 ? '#ff9e64' : '#2ef9b8');
+    ctx.fillRect(x, y, bw, bh);
+    if (i === 0 || (i+1)%5 === 0 || i === minIdx) {
+      ctx.fillStyle = (i === minIdx && dev >= 0.12) ? '#ff3b6b' : '#9aa0b4';
+      ctx.font = '9px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(String(i + 1), x + bw/2, h - 6);
+    }
+  });
+}
+
+initSwatches();
+window.addEventListener('resize', () => { if (lastData) render(lastData); });
+loadAll();
+setInterval(loadAll, 2500);
+</script>
+</body>
+</html>
